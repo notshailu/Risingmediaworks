@@ -7,6 +7,7 @@ import { servicesData, projectsData } from '../data/dummyData';
 import { getSiteContent } from '../data/siteContent';
 import Footer from '../components/Footer';
 import { useProjectLaunch } from '../components/ProjectLaunchPortal';
+import founderImage from '../assets/founder.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -2539,7 +2540,7 @@ const Home = () => {
         <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '4rem', alignItems: 'center' }}>
           
           <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', borderRadius: '16px', overflow: 'hidden' }}>
-            <img src="/assets/image.png" alt="Gaurav Sharma, Founder" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={founderImage} alt="Gaurav Sharma, Founder" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
