@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { caseStudiesData } from '../../data/dummyData';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const CaseStudyForm = () => {
   const { id } = useParams();
@@ -90,7 +91,7 @@ const CaseStudyForm = () => {
 
       // Attempt optional backend API sync
       try {
-        const endpoint = isEdit ? `http://localhost:5000/api/case-studies/${id}` : 'http://localhost:5000/api/case-studies';
+        const endpoint = isEdit ? `${API_BASE_URL}/api/case-studies/${id}` : `${API_BASE_URL}/api/case-studies`;
         const method = isEdit ? 'PUT' : 'POST';
         await fetch(endpoint, {
           method,

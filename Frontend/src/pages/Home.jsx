@@ -8,6 +8,7 @@ import { getSiteContent } from '../data/siteContent';
 import Footer from '../components/Footer';
 import { useProjectLaunch } from '../components/ProjectLaunchPortal';
 import founderImage from '../assets/founder.png';
+import { API_BASE_URL } from '../utils/apiConfig';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,7 +56,7 @@ const Home = () => {
   useEffect(() => {
     const fetchWorks = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/works').catch(() => null);
+        const response = await fetch(`${API_BASE_URL}/api/works`).catch(() => null);
         if (response && response.ok) {
           const data = await response.json();
           setWorks(data);

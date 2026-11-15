@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { caseStudiesData } from '../../data/dummyData';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const AllCaseStudies = () => {
   const containerRef = useRef(null);
@@ -27,7 +28,7 @@ const AllCaseStudies = () => {
     window.scrollTo(0, 0);
     const fetchStudies = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/case-studies');
+        const res = await fetch(`${API_BASE_URL}/api/case-studies`);
         if (res.ok) {
           const data = await res.json();
           if (data && data.length > 0) {

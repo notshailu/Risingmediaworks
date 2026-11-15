@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const AllBooks = () => {
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
   const navigate = useNavigate();
   const containerRef = useRef(null);
   const bookAssetRef = useRef(null);

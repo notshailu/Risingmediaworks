@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { projectsData } from '../../data/dummyData';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const AllProjects = () => {
   const containerRef = useRef(null);
@@ -17,7 +18,7 @@ const AllProjects = () => {
     
     const fetchWorks = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/works');
+        const response = await fetch(`${API_BASE_URL}/api/works`);
         if (response.ok) {
           const data = await response.json();
           setWorks(data);

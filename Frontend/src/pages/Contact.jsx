@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { notifyNativeNewInquiry } from '../utils/nativeBridge';
+import { API_BASE_URL } from '../utils/apiConfig';
 
 const Contact = () => {
   const containerRef = useRef(null);
@@ -58,7 +59,7 @@ const Contact = () => {
         });
       }
 
-      fetch('http://localhost:5000/api/inquiries', {
+      fetch(`${API_BASE_URL}/api/inquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newInquiry)

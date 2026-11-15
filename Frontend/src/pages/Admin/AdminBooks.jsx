@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const AdminBooks = () => {
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
 

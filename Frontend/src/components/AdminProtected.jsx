@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
+import { API_BASE_URL } from '../utils/apiConfig';
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000; // Strictly 7 days in milliseconds (604,800,000 ms)
 
@@ -56,7 +57,7 @@ const AdminProtected = () => {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 sec timeout max
 
-        const response = await fetch('http://localhost:5000/api/admin/verify', {
+        const response = await fetch(`${API_BASE_URL}/api/admin/verify`, {
           headers: { 'Authorization': `Bearer ${token}` },
           signal: controller.signal
         }).catch(() => null);

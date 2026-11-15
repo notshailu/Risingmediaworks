@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const WorkForm = () => {
   const { id } = useParams();
@@ -21,7 +22,7 @@ const WorkForm = () => {
     if (isEditMode) {
       const fetchWork = async () => {
         try {
-          const response = await fetch(`http://localhost:5000/api/works/${id}`);
+          const response = await fetch(`${API_BASE_URL}/api/works/${id}`);
           if (response.ok) {
             const data = await response.json();
             setFormData(data);
@@ -47,7 +48,7 @@ const WorkForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const url = isEditMode ? `http://localhost:5000/api/works/${id}` : 'http://localhost:5000/api/works';
+    const url = isEditMode ? `${API_BASE_URL}/api/works/${id}` : `${API_BASE_URL}/api/works`;
     const method = isEditMode ? 'PUT' : 'POST';
 
     const submitData = new FormData();

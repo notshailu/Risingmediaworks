@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const SAMPLE_PRESETS = [
   {
@@ -136,7 +137,6 @@ const BookForm = () => {
   const navigate = useNavigate();
   const isEditMode = !!id;
 
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
   const [formData, setFormData] = useState({
     title: '',

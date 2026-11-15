@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics, isSupported as isAnalyticsSupported } from "firebase/analytics";
 import { getMessaging, isSupported as isMessagingSupported, getToken, onMessage } from "firebase/messaging";
+import { API_BASE_URL } from "./utils/apiConfig";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyD1YY3o7lBPS8zdIAx4n7G-dcwvHsUu50o",
@@ -81,7 +82,7 @@ export const storeAdminToken = async (userInitiated = false) => {
       
       // Attempt backend sync
       try {
-        await fetch('http://localhost:5000/api/admin/token', {
+        await fetch(`${API_BASE_URL}/api/admin/token`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

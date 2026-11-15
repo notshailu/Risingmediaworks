@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projectsData } from '../../data/dummyData';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const AdminWorks = () => {
   const [works, setWorks] = useState([]);
@@ -9,7 +10,7 @@ const AdminWorks = () => {
 
   const fetchWorks = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/works');
+      const response = await fetch(`${API_BASE_URL}/api/works`);
       if (response.ok) {
         const data = await response.json();
         if (data && data.length > 0) {
@@ -35,7 +36,7 @@ const AdminWorks = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this work?')) {
       try {
-        await fetch(`http://localhost:5000/api/works/${id}`, { method: 'DELETE' });
+        await fetch(`${API_BASE_URL}/api/works/${id}`, { method: 'DELETE' });
         fetchWorks(); // Refresh list
       } catch (error) {
         console.error('Error deleting work:', error);

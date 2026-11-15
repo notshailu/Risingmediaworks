@@ -3,9 +3,9 @@ import { useParams, Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import WaterBackground from '../../components/WaterBackground';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const BookDetail = () => {
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
   const { id } = useParams();
   const containerRef = useRef(null);
   const bookCoverRef = useRef(null);

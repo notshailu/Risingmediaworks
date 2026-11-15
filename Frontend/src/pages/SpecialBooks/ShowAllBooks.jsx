@@ -2,9 +2,9 @@ import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { API_BASE_URL } from '../../utils/apiConfig';
 
 const ShowAllBooks = () => {
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
   const containerRef = useRef(null);
   const headerAnimatedRef = useRef(false);
 
