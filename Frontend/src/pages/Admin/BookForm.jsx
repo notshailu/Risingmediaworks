@@ -242,6 +242,60 @@ const BookForm = () => {
     });
   };
 
+  const compressImageIfNeeded = (inputFile) => {
+    return new Promise((resolve) => {
+      if (!inputFile || !inputFile.type.startsWith('image/') || inputFile.size <= 700 * 1024) {
+        resolve(inputFile);
+        return;
+      }
+
+      const objectUrl = URL.createObjectURL(inputFile);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const maxDim = 1600;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(inputFile);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob || blob.size >= inputFile.size) {
+              resolve(inputFile);
+              return;
+            }
+            const baseName = inputFile.name.replace(/\.[^/.]+$/, '');
+            resolve(new File([blob], `${baseName}.webp`, { type: 'image/webp' }));
+          },
+          'image/webp',
+          0.85
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(inputFile);
+      };
+      img.src = objectUrl;
+    });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
@@ -274,7 +328,8 @@ const BookForm = () => {
     submitData.append('finalBookUrl', finalBookUrl);
     
     if (file) {
-      submitData.append('coverImage', file);
+      const optimizedFile = await compressImageIfNeeded(file);
+      submitData.append('coverImage', optimizedFile);
     } else if (formData.coverImage) {
       submitData.append('coverImage', formData.coverImage);
     }
@@ -295,7 +350,10 @@ const BookForm = () => {
         }, 1200);
       } else {
         const errorData = await response.json().catch(() => ({}));
-        const errText = errorData.message || errorData.error || `Server returned error (${response.status})`;
+        const errText =
+          response.status === 413
+            ? 'Uploaded cover image is too large for the server (413). Please choose a smaller image (under 1 MB) or increase Nginx client_max_body_size.'
+            : errorData.message || errorData.error || `Server returned error (${response.status})`;
         setStatusMessage({
           type: 'error',
           text: `✘ Failed to save book: ${errText}`
